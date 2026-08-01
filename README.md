@@ -1,91 +1,80 @@
-# Hi, I'm Edwin Steven Niño Torres
+# Edwin Steven Niño Torres
 
-I'm a **Systems and Computer Engineering** student at the **Pedagogical and Technological University of Colombia (UPTC)**, currently in the final stages of my academic training.
+**Ingeniero de Sistemas y Computación — UPTC, Colombia.**
 
-I am passionate about developing functional, scalable, and innovative technological solutions. I have experience with various languages and frameworks, and I enjoy tackling challenges with creativity, attention to detail, and curiosity—often inspired by nature.
+Desarrollo full-stack, entre plataformas institucionales, infraestructura de radiodifusión y software de escritorio.
 
 <div align="center">
-  <img src="raaa.png" alt="RAAA" width="150"/>
+  <img src="raaa.png" alt="RAAA" width="140"/>
 </div>
 
 ---
 
-## Technologies & Tools
+## Proyectos
 
-Here are some of the technologies I work with to build robust applications:
+### GELI — Gestión de equipos de laboratorio
+> Sistema institucional para el INCITEMA (UPTC), construido bajo los requisitos de la acreditación ISO/IEC 17025:2017.
 
-**Languages**  
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) 
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)
+Partí de un prototipo académico desarrollado en equipo y lo llevé, en solitario, a una solución adecuada a la infraestructura técnica de la universidad. Esquema Oracle de 50 tablas con 45 disparadores de auditoría sobre 36 tablas de historial; 71 puntos de acceso REST sobre Spring Boot; SPA en Angular con 51 vistas y conformidad WCAG 2.1 AA; autenticación federada contra el Keycloak institucional mediante OIDC con PKCE.
 
-**Frameworks & Libraries**  
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) 
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white) 
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white) 
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
-![JUCE](https://img.shields.io/badge/JUCE-505050?style=flat-square)
+`Angular` · `TypeScript` · `Spring Boot` · `Java 21` · `Oracle` · `Keycloak` · `Jenkins` · `SonarQube`
 
-**Databases & Infrastructure**  
-![Oracle](https://img.shields.io/badge/Oracle-F00000?style=flat-square&logo=oracle&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white) 
-![NoSQL](https://img.shields.io/badge/NoSQL-47A248?style=flat-square&logo=mongodb&logoColor=white) 
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) 
-
-**Tools & Others**  
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) 
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) 
-![Keycloak](https://img.shields.io/badge/Keycloak-000000?style=flat-square&logo=keycloak&logoColor=white)
+<sub>Repositorio institucional privado.</sub>
 
 ---
 
-## Featured Projects
+### [RAAADIO](https://github.com/juanitomanoplateada/raaadio) — Automatización radial
+> Software de escritorio para automatización de emisoras comunitarias. ~10.400 líneas de C++17.
 
-I love sharing my apps, academic practices, and personal experiments. You can view my complete interactive **Service Portfolio** here:  
+Surgió de un año operando la infraestructura digital de una emisora comunitaria. La automatización comercial exige licencias fuera del alcance de una estación de ese tamaño, y las alternativas gratuitas están descontinuadas. El hilo de audio nunca espera por E/S de disco: la grabación y la pre-escucha pasan por búferes FIFO lock-free en hilos dedicados, de modo que un pico de carga del sistema no produce cortes en emisión.
+
+`C++17` · `JUCE 8` · `SQLite` · `CMake`
+
+---
+
+### [Lanceros Stereo 94.1 FM](https://github.com/juanitomanoplateada/lanceros-stereo) — De FM a internet, extremo a extremo
+> Cadena completa de transmisión para una emisora comunitaria de Tuta, Boyacá. En operación desde hace más de un año.
+
+Desde la captura del audio en consola hasta la reproducción en el navegador, con los metadatos de la canción sincronizados a lo largo de todo el recorrido. Un servicio en Flask procesa los registros diarios de emisión y expone la canción al aire por HTTP; el codificador inyecta el título en el momento de codificar, de modo que audio y metadato lleguen alineados pese a viajar por rutas distintas y con latencias distintas.
+
+`Python` · `Flask` · `Angular` · `TypeScript` · `Icecast` · `BUTT` · `Zeno Media`
+
+**[lancerosfm.online](https://lancerosfm.online/)**
+
+---
+
+### [ytaPDF](https://github.com/juanitomanoplateada/ytaPDF) — Editor de PDF en el navegador
+> Unir, reorganizar y anotar documentos PDF sin que el archivo salga del equipo.
+
+Sin backend: el despliegue sirve archivos estáticos y todo el procesamiento ocurre del lado del cliente. La parte difícil es la fidelidad de la exportación, porque el lienzo de edición y el documento PDF usan sistemas de coordenadas incompatibles: situar el texto exige leer las métricas de ascendente y descendente de la fuente incrustada para derivar el desplazamiento real de la línea base.
+
+`Svelte 5` · `TypeScript` · `Vite` · `PDF.js` · `pdf-lib` · `Fabric.js`
+
+**[ytapdf.vercel.app](https://ytapdf.vercel.app/)**
+
+---
+
+## Tecnologías
+
+**Backend** — Java · Spring Boot · Python · Flask · APIs REST
+**Frontend** — Angular · TypeScript · Svelte · JavaScript · HTML · CSS
+**Datos** — Oracle · SQL · SQLite
+**Sistemas** — C++17 · JUCE · programación multihilo
+**Infraestructura** — Keycloak · OAuth 2.0 / OIDC · Docker · Git · Jenkins · SonarQube · Icecast
+
+---
+
+## Portafolio
+
 **[service-portfolio-raaa.vercel.app](https://service-portfolio-raaa.vercel.app/)**
 
-Here are some highlights from my work:
-
-### [RAAADIO](https://github.com/juanitomanoplateada/raaadio)
-> **High-performance radio automation system for community stations.**
-- Built with **C++17**, **JUCE 8**, **SQLite3**, and **CMake**.
-- Offers industrial stability, a high-fidelity audio engine, and advanced 24/7 scheduling management.
-
-### GELI (Gestor de Equipos de Laboratorio Institucional)
-> **Institutional laboratory equipment management system for INCITEMA (UPTC).**
-- Powered by **Oracle**, **Spring Boot**, **Keycloak**, and **Angular**.
-- Administers granular user permissions and registers detailed sessions to ensure total operational traceability.
-
-### [Lanceros FM Online](https://github.com/juanitomanoplateada/lanceros-stereo)
-> **Comprehensive digital broadcasting streaming website.**
-- Built using **Flask**, **Angular**, **Icecast**, and **BUTT**.
-- Orchestrates precise audio and metadata synchronization, exposing real-time information through robust APIs for continuous and scalable broadcasting.
-- *Live Demo:* [lancerosfm.online](https://lancerosfm.online/)
-
 ---
 
-## Certifications
+## Contacto
 
-- **Learning Git and GitHub**
-- **Docker Foundations Professional Certificate**
-- **Career Essentials in GitHub Professional Certificate**
-- **JavaScript Foundations (Mozilla)**
-- **Java Foundations (JetBrains)**
+**Correo** — [edwinnino2404@gmail.com](mailto:edwinnino2404@gmail.com)
+**LinkedIn** — [Edwin Steven Niño Torres](https://www.linkedin.com/in/edwin-steven-ni%C3%B1o-torres-292b01282)
 
----
-
-## Contact
-
-- **Email:** [edwinnino2404@gmail.com](mailto:edwinnino2404@gmail.com)
-- **LinkedIn:** [Edwin Steven Niño Torres](https://www.linkedin.com/in/edwin-steven-ni%C3%B1o-torres-292b01282)
-
-**Languages:** Native Spanish | English (B1 Level)
+Español (nativo) · Inglés (B1)
 
 ---
-<div align="center">
-  <i>"Tackling challenges with creativity and a curiosity inspired by nature."</i>
-</div>
